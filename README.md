@@ -16,11 +16,13 @@ A responsive website starter built with plain HTML and CSS. It has no JavaScript
 │   ├── base.css               # Global element defaults and accessibility focus styles
 │   ├── layout.css             # Header, page containers, sections, and footer
 │   ├── components.css         # Brand, menu, buttons, post cards, and text styles
+│   ├── video.css              # Responsive native video embeds
 │   └── responsive.css         # Small-screen and reduced-motion adjustments
 ├── images/                    # Images used by pages and journal posts
 └── posts/
     ├── hello-world.html       # Editable example post
-    └── getting-started.html   # Editable example post
+    ├── welcome.html           # Welcome post
+    └── my-surveilance-program.html  # Cave Grappler development update
 ```
 
 ## Editing the site
@@ -33,13 +35,14 @@ HTML does not have built-in reusable includes. To keep this site static and avoi
 
 ### Styles
 
-Each page loads the CSS files in order: tokens, base, layout, components, then responsive styles. Preserve this order when adding stylesheets because later files can override earlier rules.
+Each page loads the CSS files in order: tokens, base, layout, components, video (on pages with video), then responsive styles. Preserve this order when adding stylesheets because later files can override earlier rules.
 
 - Change colors, fonts, and the shared content width in `css/tokens.css`. The current palette uses `--color-background` (`#101514`), `--color-primary` (`#F500C4`), `--color-secondary` and `--color-highlight` (`#00F5EC`), and `--color-extra` (`#A0358A`). Text, surface, border, and on-accent colors are supporting contrast colors.
 - All heading levels (`h1`, `h2`, and `h3`) use Luckiest Guy from Google Fonts, and body text uses Cabin. Both have system-font fallbacks if Google Fonts is unavailable. Each HTML page includes the font stylesheet link because static HTML has no shared document head.
 - Change global defaults in `css/base.css`.
 - Change page structure and shared spacing in `css/layout.css`.
 - Change specific visual elements in `css/components.css`.
+- `css/video.css` provides the reusable `.video-frame` wrapper for responsive, native HTML video embeds. Link it after `components.css` on pages that contain video; no JavaScript or external libraries are needed.
 - Change mobile or reduced-motion behavior in `css/responsive.css`.
 - For an unavailable action on the Experiments page, use a disabled `<button class="button button--disabled" type="button" disabled>...</button>`. The `.button--disabled` modifier in `css/components.css` provides the grey appearance, while the native `disabled` attribute prevents interaction.
 
@@ -56,6 +59,21 @@ Put image files in `images/` and use relative paths in your HTML. From a page in
 ```
 
 The reusable `.image-frame` component keeps images at a 16:9 ratio and crops them to fit. Use a descriptive `alt` value for meaningful images, or `alt=""` for decorative images. Common web formats such as JPEG, PNG, GIF, WebP, and SVG work as static assets. Match the filename capitalization exactly; GitHub Pages paths are case-sensitive.
+
+### Adding videos
+
+Put video files in `images/` (or an organized subfolder such as `images/cave-grappler/`) and use relative paths. For a page inside `posts/`, wrap the native `<video>` element in `.video-frame` and provide an accessible label:
+
+```html
+<figure class="video-frame">
+  <video autoplay muted loop controls playsinline preload="metadata" aria-label="Describe the video">
+    <source src="../images/cave-grappler/example.mp4" type="video/mp4">
+    Your browser does not support HTML video.
+  </video>
+</figure>
+```
+
+The `.video-frame` styles in `css/video.css` provide a responsive 16:9 frame. Include `css/video.css` after `components.css` and before `responsive.css` on pages using the module. Videos autoplay muted and loop, with native controls for manual playback and volume. Browser autoplay settings may prevent playback from starting automatically, but visitors can start videos using the controls.
 
 For a square thumbnail beside a post listing, add the `image-frame--thumbnail` modifier and place it beside the post text inside `.post-card`:
 
